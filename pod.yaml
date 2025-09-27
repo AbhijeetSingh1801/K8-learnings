@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod 
+  namespace: lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest    # ✅ Explicit version tag instead of latest
+      ports:
+        - containerPort: 80
+      imagePullPolicy: IfNotPresent   # ✅ Prevent pulling every time if already cached

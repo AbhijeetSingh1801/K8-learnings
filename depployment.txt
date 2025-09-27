@@ -1,0 +1,62 @@
+✅ What is a Deployment?
+A Deployment is a controller in Kubernetes that manages Pods automatically.
+
+“A Pod with a manager assigned to it.”
+
+    =>If a Pod crashes, the Deployment will recreate it automatically.
+    =>You can scale your app (1 → 5 replicas) easily.
+    =>You can update the image version safely (rolling update).
+    =>You can roll back to a previous version if something breaks.
+
+| Feature                      | Pod (Manual) | Deployment (Managed) |
+| ---------------------------- | ------------ | -------------------- |
+| Auto-restart Pod if it fails | ❌ No         | ✅ Yes                |
+| Multiple replicas (scaling)  | ❌ No         | ✅ Yes                |
+| Update app version easily    | ❌ No         | ✅ Yes                |
+| Rollback to previous version | ❌ No         | ✅ Yes                |
+
+
+| Action            | Command                                                                 |
+| ----------------- | ----------------------------------------------------------------------- |
+| Create deployment | `kubectl apply -f nginx-deployment.yaml`                                |
+| List deployments  | `kubectl get deployments -n lab`                                        |
+| List pods         | `kubectl get pods -n lab`                                               |
+| Scale deployment  | `kubectl scale deployment nginx-deployment --replicas=5 -n lab`         |
+| Update image      | `kubectl set image deployment/nginx-deployment nginx=nginx:1.25 -n lab` |
+| Rollback          | `kubectl rollout undo deployment/nginx-deployment -n lab`               |
+
+
+
+NodePort Service 
+kubectl expose deployment nginx-deployment \
+  --type=NodePort \
+  --port=80 \
+  --name=nginx-service \
+  -n lab
+
+
+
+
+
+
+
+LOGS ::  
+
+abhijeetsingh@Abhijeets-Mac-mini k8tuts % kubectl get svc -n lab
+NAME            TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+nginx-service   NodePort   10.104.133.151   <none>        80:30529/TCP   2m51s
+abhijeetsingh@Abhijeets-Mac-mini k8tuts % minikube service nginx-service -n lab
+┌───────────┬───────────────┬─────────────┬───────────────────────────┐
+│ NAMESPACE │     NAME      │ TARGET PORT │            URL            │
+├───────────┼───────────────┼─────────────┼───────────────────────────┤
+│ lab       │ nginx-service │ 80          │ http://192.168.49.2:30529 │
+└───────────┴───────────────┴─────────────┴───────────────────────────┘
+🏃  Starting tunnel for service nginx-service./┌───────────┬───────────────┬─────────────┬────────────────────────┐
+│ NAMESPACE │     NAME      │ TARGET PORT │          URL           │
+├───────────┼───────────────┼─────────────┼────────────────────────┤
+│ lab       │ nginx-service │             │ http://127.0.0.1:50016 │
+└───────────┴───────────────┴─────────────┴────────────────────────┘
+🏃  Starting tunnel for service nginx-service.
+🎉  Opening service lab/nginx-service in default browser...
+❗  Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+^C✋  Stopping tunnel for service nginx-service.

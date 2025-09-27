@@ -1,0 +1,29 @@
+What is Horizontal Pod Autoscaling (HPA)?
+
+HPA automatically adjusts the number of Pods in a Deployment based on metrics, typically CPU usage or custom metrics.
+No need to manually run kubectl scale.
+Ensures your app can handle traffic spikes or scale down when idle.
+
+
+[Client Traffic] --> [Service] --> [Deployment with Pods]
+                                      ↑
+                                      | CPU > threshold ?
+                                      | HPA increases replicas
+                                      ↓
+                                   Pods scale automatically
+
+
+CMD 
+
+kubectl autoscale deployment nginx-deployment \
+  --cpu-percent=50 \
+  --min=2 \
+  --max=10 \
+  -n lab
+
+| Flag               | Meaning                               |
+| ------------------ | ------------------------------------- |
+| `--cpu-percent=50` | Target average CPU usage for all Pods |
+| `--min=2`          | Minimum number of Pods                |
+| `--max=10`         | Maximum number of Pods                |
+| `-n lab`           | Namespace                             |

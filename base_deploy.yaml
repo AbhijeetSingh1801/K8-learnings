@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: nginx-deployment # name of deployment 
+    namespace: lab
+spec:
+    replicas: 2 # Number of Pods to run
+    selector: # How deployment identifies its Pods 
+        matchLabels:
+            app: nginx
+    template: # Pod template (same as Pod spec)
+        metadata:
+            labels:
+                app: nginx
+        spec: 
+            containers: 
+                - name: nginx
+                  image: nginx:latest
+                  ports:
+                    - containerPort: 80  
